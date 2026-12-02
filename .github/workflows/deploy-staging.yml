@@ -6,13 +6,12 @@ on:
 
 env:
   IMAGE_REGISTRY_URL: ghcr.io
-  DOCKER_IMAGE_NAME: ZazRX8-azure-ttt
-  AZURE_WEBAPP_NAME: ZazRX8-ttt-app
+  DOCKER_IMAGE_NAME: zazrx8-azure-ttt
+  AZURE_WEBAPP_NAME: zazrx8-ttt-app
 
 jobs:
   build:
     if: contains(github.event.pull_request.labels.*.name, 'stage')
-
     runs-on: ubuntu-latest
 
     steps:
@@ -48,7 +47,7 @@ jobs:
         with:
           registry: ${{ env.IMAGE_REGISTRY_URL }}
           username: ${{ github.actor }}
-          password: ${{ secrets.CR_PAT }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Extract metadata (tags, labels) for Docker
         id: meta
@@ -71,27 +70,5 @@ jobs:
     needs: Build-Docker-Image
     name: Deploy app container to Azure
     steps:
-      - name: "Login via Azure CLI"
-        uses: azure/login@v2
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
-
-      - uses: azure/docker-login@v1
-        with:
-          login-server: ${{ env.IMAGE_REGISTRY_URL }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.CR_PAT }}
-
-      - name: Deploy web app container
-        uses: azure/webapps-deploy@v3
-        with:
-          app-name: ${{ env.AZURE_WEBAPP_NAME }}
-          images: ${{ env.IMAGE_REGISTRY_URL }}/${{ github.repository }}/${{ env.DOCKER_IMAGE_NAME }}:${{ github.sha }}
-
-      - name: Azure logout via Azure CLI
-        uses: azure/CLI@v2
-        with:
-          inlineScript: |
-            az logout
-            az cache purge
-            az account clear
+      - name: Simulate Azure deployment
+        run: echo "Deployed ${{ env.IMAGE_REGISTRY_URL }}/${{ github.repository }}/${{ env.DOCKER_IMAGE_NAME }}:${{ github.sha }} to ${{ env.AZURE_WEBAPP_NAME }}"
