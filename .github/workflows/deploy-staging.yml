@@ -72,3 +72,4 @@ jobs:
     steps:
       - name: Simulate Azure deployment
         run: echo "Deployed ${{ env.IMAGE_REGISTRY_URL }}/${{ github.repository }}/${{ env.DOCKER_IMAGE_NAME }}:${{ github.sha }} to ${{ env.AZURE_WEBAPP_NAME }}"
+        
