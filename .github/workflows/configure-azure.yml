@@ -1,0 +1,12 @@
+name: Configure Azure environment
+
+on:
+  push:
+    branches: [azure-configuration]
+
+jobs:
+  mock-azure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulate Azure setup
+        run: echo "Azure environment configured successfully"
